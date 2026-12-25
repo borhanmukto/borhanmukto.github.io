@@ -1,7 +1,7 @@
 """Builds the site. Edit the text here, then run:  python build.py"""
-import datetime, hashlib, html, pathlib
+import datetime, hashlib, html, json, pathlib
 ROOT = pathlib.Path(__file__).parent
-VERSION = hashlib.md5((ROOT / "style.css").read_bytes() + (ROOT / "site.js").read_bytes()).hexdigest()[:8]  # stops browsers from using an old style.css
+VERSION = hashlib.md5((ROOT / "style.css").read_bytes() + (ROOT / "site.js").read_bytes() + (ROOT / "visitors.js").read_bytes()).hexdigest()[:8]  # stops browsers from using an old style.css
 TODAY = datetime.date.today()
 UPDATED = f"{TODAY:%B} {TODAY.day}, {TODAY.year}"  # footer date, set each time the site is built
 SCHOLAR = "https://scholar.google.com/citations?user=srdoAC8AAAAJ&amp;hl=en"
@@ -136,6 +136,8 @@ I = dict(
 )
 
 # ---------- Building blocks ----------
+ANALYTICS = "G-52NPL0F02X"  # Google Analytics ID, the same one the earlier Google Site used
+LIVE_STATS = ""  # web address that returns fresh numbers in the format of visitors.json; empty = show visitors.json only
 NAV = [("index.html", "Bio"), ("index.html#research", "Research"), ("publications.html", "Publications"), ("projects.html", "Projects"), ("cv.html", "CV")]
 
 def page(file, title, desc, body, here=None, script=True):
@@ -158,6 +160,7 @@ def page(file, title, desc, body, here=None, script=True):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400..700;1,400..700&display=swap">
 <link rel="stylesheet" href="style.css?v={VERSION}">
+<script>if(location.hostname==='borhanmukto.github.io'){{const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id={ANALYTICS}';document.head.append(s);window.dataLayer=[];window.gtag=function(){{dataLayer.push(arguments)}};gtag('js',new Date());gtag('config','{ANALYTICS}',{{allow_google_signals:false,allow_ad_personalization_signals:false}})}}</script>
 <script>try{{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}}catch{{}}</script>
 </head>
 <body>
@@ -229,6 +232,20 @@ def degrees(cv=False):
 def tool_cards():
     return '<div class="cards three">' + "".join(f'<article class="card"><div><h3><a href="{GITHUB}/{r}">{t}</a></h3><p>{d}</p><p class="acts"><a href="{GITHUB}/{r}">{I["code"]}Code</a></p></div></article>' for t, r, d in TOOLS) + "</div>"
 
+def visitors():
+    """Visitor numbers at the end of the Bio page. The page works from visitors.json; visitors.js draws the map and the graph."""
+    d = json.loads((ROOT / "visitors.json").read_text())
+    day = datetime.date.fromisoformat(d["updated"])
+    month = lambda m: datetime.date.fromisoformat(m + "-01").strftime("%B %Y")
+    places = "".join(f"<li><span>{n}</span><b>{c:,}</b></li>" for _, n, c in d["countries"][:8]) + (f'<li class="none"><span>Not known</span><b>{d["unknown"]:,}</b></li>' if d["unknown"] else "")
+    table = "".join(f"<tr><th scope='row'>{month(m)}</th><td>{u}</td><td>{v}</td></tr>" for m, u, v in d["months"])
+    return f"""<section class="sec tint visits" id="visitors" data-live="{LIVE_STATS}"><h2>Visitors</h2>
+<dl class="stats"><div><dt>Visitors since {month(d["months"][0][0])}</dt><dd data-n="visitors">{d["visitors"]:,}</dd></div><div><dt>Page views</dt><dd data-n="views">{d["views"]:,}</dd></div><div><dt>Countries</dt><dd data-n="countries">{len(d["countries"])}</dd></div></dl>
+<div class="panel where"><div><h3>Where they are</h3><div class="map" role="img" aria-label="World map of visitors by country. The list beside it has the numbers."></div></div><ul class="places">{places}</ul></div>
+<div class="panel"><div class="bar"><h3>Month by month</h3><div class="pick" role="group" aria-label="Show"><button type="button" aria-pressed="true" data-k="1">Visitors</button><button type="button" aria-pressed="false" data-k="2">Page views</button></div></div><div class="graph" role="img" aria-label="Column graph by month. The table below it has the numbers."></div><details><summary>Show as a table</summary><table><thead><tr><th scope="col">Month</th><th scope="col">Visitors</th><th scope="col">Page views</th></tr></thead><tbody>{table}</tbody></table></details></div>
+<p class="small">Counted by Google Analytics on this site and my earlier one. Some visits may be automated. <span data-n="updated">Updated {day:%B} {day.day}, {day.year}.</span></p></section>
+<script src="visitors.js?v={VERSION}" defer></script>"""
+
 edu = "".join(f'<li class="card"><span>{I["cap"]}</span><div><h3>{t}</h3><p class="small">{w}</p><p>{o}</p></div></li>' for w, t, o in degrees())
 chips = "".join(f"<li>{x}</li>" for x in INTERESTS)
 trips = "".join(f'<figure><img src="assets/{f}" alt="{a}" width="1000" height="{h}" loading="lazy"><figcaption>{c}</figcaption></figure>' for f, a, h, c in TRIPS)
@@ -246,7 +263,9 @@ page("index.html", "Home", "Borhan Uddin Rabbani, Ph.D. student in civil enginee
 <section class="sec tint"><h2>Featured Publications</h2><div class="cards two">{feature('moisture')}{feature('strength')}</div><p class="mid"><a class="go" href="publications.html">All publications</a></p></section>
 <section class="sec narrow"><h2>News</h2><ul class="news">{"".join(f"<li><p class='when'>{d}</p><p>{t}</p></li>" for d, t in NEWS)}</ul></section>
 <section class="sec tint"><h2>Research Tools</h2>{tool_cards()}<p class="mid"><a class="go" href="projects.html">All projects</a></p></section>
-<section class="sec"><h2>Outside Work</h2><p class="lead">In my free time I read about emerging technologies, economics and geopolitics. I also like to travel, from Boga Lake in Bangladesh to the canyons and mountains of West Texas.</p><div class="trips">{trips}</div></section>""")
+<section class="sec"><h2>Outside Work</h2><p class="lead">In my free time I read about emerging technologies, economics and geopolitics. I also like to travel, from Boga Lake in Bangladesh to the canyons and mountains of West Texas.</p><div class="trips">{trips}</div></section>
+{visitors()}""")
+
 
 # ---------- Publications ----------
 def when(p):  # papers with only a year go after those with a month
