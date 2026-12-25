@@ -14,17 +14,17 @@ ME = "<strong>Borhan Uddin Rabbani</strong>"
 # ---------- Content ----------
 PAPERS = [
     dict(title="Monitoring Short-Term Moisture Progression in Superabsorbent Polymer-Modified Mortar Using Hygro-Electrical Measurements",
-         authors=f"{ME}, Jung Heum Yeon", venue="<em>Polymers</em>, 18(21), 2609", year=2026, kind="Journal", topic="moisture",
+         authors=f"{ME}, Jung Heum Yeon", venue="<em>Polymers</em>, 18(21), 2609", year=2026, date="October 2026", kind="Journal", topic="moisture",
          doi="10.3390/polym18212609",
          bib="@article{rabbani2026moisture,\n  title={Monitoring Short-Term Moisture Progression in Superabsorbent Polymer-Modified Mortar Using Hygro-Electrical Measurements},\n  author={Rabbani, Borhan Uddin and Yeon, Jung Heum},\n  journal={Polymers},\n  volume={18},\n  number={21},\n  pages={2609},\n  year={2026},\n  doi={10.3390/polym18212609}\n}"),
     dict(title="Data-driven modeling of mechanical properties in polyethylene fiber-based engineered cementitious composites (PE-ECC)",
-         authors=f"Md Mehedi Hasan, Md Nasir Uddin, Md Sagar Akon, Abba Bashir, {ME}", venue="<em>Asian Journal of Civil Engineering</em>, 27(9), 4303–4334", year=2026, kind="Journal", topic="strength",
+         authors=f"Md Mehedi Hasan, Md Nasir Uddin, Md Sagar Akon, Abba Bashir, {ME}", venue="<em>Asian Journal of Civil Engineering</em>, 27(9), 4303–4334", year=2026, date="May 2026", kind="Journal", topic="strength",
          doi="10.1007/s42107-026-01724-5",
          bib="@article{hasan2026peecc,\n  title={Data-driven modeling of mechanical properties in polyethylene fiber-based engineered cementitious composites (PE-ECC)},\n  author={Hasan, Md Mehedi and Uddin, Md Nasir and Akon, Md Sagar and Bashir, Abba and Rabbani, Borhan Uddin},\n  journal={Asian Journal of Civil Engineering},\n  volume={27},\n  number={9},\n  pages={4303--4334},\n  year={2026},\n  doi={10.1007/s42107-026-01724-5}\n}"),
     dict(title="Performance of SAP-Modified Mortar in Reducing Water Flow Through Cracks Under Repeated Moisture Exposure",
          authors=f"Aditi Roy, {ME}, Jung Heum Yeon", venue="Presentation at the 18th International Congress on Polymers in Concrete (ICPIC 2026)", year=2026, kind="Presentation", topic="moisture"),
     dict(title="Self-Sealing Concrete to Enhance Durability and Longevity of Coastal Concrete Infrastructure Under Corrosive Environment",
-         authors=f"Aditi Roy, {ME}, Jung Heum Yeon", venue="Technical report 2401-01, Texas State University, for the U.S. Department of Transportation", year=2026, kind="Report", topic="moisture",
+         authors=f"Aditi Roy, {ME}, Jung Heum Yeon", venue="Technical report 2401-01, Texas State University, for the U.S. Department of Transportation", year=2026, date="August 2026", kind="Report", topic="moisture",
          url="https://rosap.ntl.bts.gov/view/dot/94693",
          bib="@techreport{roy2026selfsealing,\n  title={Self-Sealing Concrete to Enhance Durability and Longevity of Coastal Concrete Infrastructure Under Corrosive Environment},\n  author={Roy, Aditi and Rabbani, Borhan Uddin and Yeon, Jung Heum},\n  institution={Texas State University},\n  number={2401-01},\n  year={2026},\n  url={https://rosap.ntl.bts.gov/view/dot/94693}\n}"),
 ]
@@ -122,6 +122,9 @@ I = dict(
     spark=ic('<path d="M10 4l1.800 5.200L17 11l-5.200 1.800L10 18l-1.800-5.200L3 11l5.200-1.800zM18 4v4M16 6h4M18.500 16v4M16.500 18h4"/>'),
     work=ic('<path d="M3 8h18v11H3zM9 8V5h6v3M3 13h18"/>'),
     news=ic('<path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2h-1M7.500 9h6M7.500 12.500h6M7.500 16h4"/>'),
+    paper=ic('<path d="M6 3h9l4 4v14H6zM15 3v4h4M9 11h7M9 14.500h7M9 18h4"/>'),
+    report=ic('<path d="M5 3h14v18H5zM9 17v-4M12 17V8M15 17v-6"/>'),
+    talk=ic('<path d="M3 4h18M5 4v11h14V4M12 15v3M8 21l4-3 4 3M9 11l2-2 2 1.500 2.500-3"/>'),
     quote=ic('<path d="M9 9h11v11H9zM5 15H4V4h11v1"/>'),
     link=ic('<path d="M9 15l6-6M8 11l-2.500 2.500a3.500 3.500 0 0 0 5 5L13 16M11 8l2.500-2.500a3.500 3.500 0 0 1 5 5L16 13"/>'),
     code=ic('<path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/>'),
@@ -191,6 +194,19 @@ def paper(p, own=False):
 def papers(items, own=False):
     return '<ul class="papers">' + "\n".join(paper(p, own) for p in items) + "</ul>"
 
+KINDS = {"Journal": ("Journal article", "paper"), "Report": ("Technical report", "report"), "Presentation": ("Conference presentation", "talk")}
+def timeline(items):
+    """Publications page: newest first, one marker per paper, with a drawing of its topic."""
+    out = ""
+    for p in items:
+        kind, icon = KINDS[p["kind"]]; t = TOPICS[p["topic"]]
+        art = {"Report": "mortar-sap.svg", "Presentation": "mortar-control.svg"}.get(p["kind"], t["art"])
+        url = p.get("url") or (f'https://doi.org/{p["doi"]}' if p.get("doi") else "")
+        title = f'<a href="{url}">{p["title"]}</a>' if url else p["title"]
+        acts = f'<a href="{url}">{I["file"]}{"Report" if p["kind"] == "Report" else "Article"}</a><button type="button" data-bib="{html.escape(p["bib"])}">{I["quote"]}<span>Cite</span></button>' if url else ""
+        out += f'<li><span class="dot">{I[icon]}</span><div><p class="when">{p.get("date", p["year"])}<span>{kind}</span></p><h2>{title}</h2><p>{p["authors"]}</p><p class="small">{p["venue"]}</p><p class="acts">{acts}<a href="{t["page"]}">{I["link"]}About this work</a></p></div><img src="assets/{art}" alt="" width="640" height="720"></li>'
+    return f'<ol class="line">{out}</ol>'
+
 def feature(key):
     p = next(p for p in PAPERS if p["topic"] == key and p["kind"] == "Journal"); t = TOPICS[key]
     return f"""<article class="card"><a href="{t['page']}" tabindex="-1" aria-hidden="true"><img src="assets/{t['art']}" alt="" width="640" height="720"></a><div><p class="tag">{t['name']}</p><h3><a href="{t['page']}">{p['title']}</a></h3><p>{t['line']}</p><p class="by">{p['venue'].split(',')[0]}, {p['year']}</p><p><a class="go" href="{t['page']}">Read more</a></p></div></article>"""
@@ -233,8 +249,9 @@ page("index.html", "Home", "Borhan Uddin Rabbani, Ph.D. student in civil enginee
 <section class="sec"><h2>Outside Work</h2><p class="lead">In my free time I read about emerging technologies, economics and geopolitics. I also like to travel, from Boga Lake in Bangladesh to the canyons and mountains of West Texas.</p><div class="trips">{trips}</div></section>""")
 
 # ---------- Publications ----------
-kinds = [("Journal", "Journal Articles"), ("Report", "Technical Reports"), ("Presentation", "Conference Presentations")]
-page("publications.html", "Publications", "Journal articles, technical reports and conference presentations by Borhan Uddin Rabbani.", '<section class="title"><h1>Publications</h1><p>' + f'Also on <a href="{SCHOLAR}">Google Scholar</a> and <a href="{ORCID}">ORCID</a>.</p></section>' + '<section class="sec narrow">' + "".join(f'<h2 class="left">{n}</h2>' + papers([p for p in PAPERS if p["kind"] == k]) for k, n in kinds) + "</section>")
+def when(p):  # papers with only a year go after those with a month
+    return (p["year"], datetime.datetime.strptime(p["date"], "%B %Y").month if p.get("date") else 0)
+page("publications.html", "Publications", "Journal articles, technical reports and conference presentations by Borhan Uddin Rabbani.", '<section class="title"><h1>Publications</h1><p>' + f'Also on <a href="{SCHOLAR}">Google Scholar</a> and <a href="{ORCID}">ORCID</a>.</p></section>' + '<section class="sec">' + timeline(sorted(PAPERS, key=when, reverse=True)) + "</section>")
 
 # ---------- Research pages ----------
 page("moisture.html", "Moisture in mortar", "Tracking moisture in mortar with embedded sensors and superabsorbent polymer.", f"""<section class="title"><h1>Moisture in Mortar</h1><p>Following water with embedded sensors, and slowing it with a polymer that swells.</p></section>
@@ -255,11 +272,11 @@ page("projects.html", "Projects", "Lab tools, language model apps and machine le
 
 # ---------- CV ----------
 def rows(items):
-    return '<ul class="rows">' + "".join(f"<li><p>{w}</p><div><h3>{t}</h3><p>{o}{'' if o.endswith(">") else "</p>"}</div></li>" for w, t, o in items) + "</ul>"
+    return '<ul class="rows dated">' + "".join(f"<li><p>{w}</p><div><h3>{t}</h3><p>{o}{'' if o.endswith(">") else "</p>"}</div></li>" for w, t, o in items) + "</ul>"
 def cv_papers(items):
     return "".join(f'<li><p>{p["year"]}</p><p>{p["authors"] + ". " if p["authors"] else ""}{p["title"]}. {p["venue"]}.{" doi:" + p["doi"] if p.get("doi") else " " + p["url"].removeprefix("https://") if p.get("url") else ""}</p></li>' for p in items)
 cvp = cv_papers(p for p in PAPERS if p["kind"] != "Presentation")
 cvtalks = cv_papers(p for p in PAPERS if p["kind"] == "Presentation")
 cvt = "".join(f"<li><p>{t}</p><p>{d}</p></li>" for t, r, d in TOOLS)
 page("cv.html", "CV", "Curriculum vitae of Borhan Uddin Rabbani.", f"""<article class="cv"><header><div><h1>Borhan Uddin Rabbani</h1><p>Ph.D. Student and Graduate Fellow, University of Louisville</p><p class="small">{EMAIL} | borhanmukto.github.io | ORCID 0009-0008-3316-3304</p></div><a class="btn" href="cv.pdf" download="Borhan-Uddin-Rabbani-CV.pdf">{I['file']}Download PDF</a></header>
-<h2>Education</h2>{rows(degrees(True))}<h2>Experience</h2>{rows(jobs(True))}<h2>Awards</h2>{rows(AWARDS)}<h2>Publications</h2><ul class="rows whole">{cvp}</ul><h2>Presentations</h2><ul class="rows whole">{cvtalks}</ul><h2>Current Project</h2><p>Biochar-modified cementitious composites and their applications.</p><h2>Research Software</h2><ul class="rows">{cvt}</ul><h2>Skills</h2><ul class="rows">{"".join(f"<li><p>{t}</p><p>{d}</p></li>" for t, d in SKILLS)}</ul></article>""")
+<h2>Education</h2>{rows(degrees(True))}<h2>Experience</h2>{rows(jobs(True))}<h2>Awards</h2>{rows(AWARDS)}<h2>Publications</h2><ul class="rows whole dated">{cvp}</ul><h2>Presentations</h2><ul class="rows whole dated">{cvtalks}</ul><h2>Current Project</h2><p>Biochar-modified cementitious composites and their applications.</p><h2>Research Software</h2><ul class="rows">{cvt}</ul><h2>Skills</h2><ul class="rows">{"".join(f"<li><p>{t}</p><p>{d}</p></li>" for t, d in SKILLS)}</ul></article>""")
