@@ -1,7 +1,7 @@
 """Builds the site. Edit the text here, then run:  python build.py"""
 import datetime, hashlib, html, json, pathlib
 ROOT = pathlib.Path(__file__).parent
-VERSION = hashlib.md5((ROOT / "style.css").read_bytes() + (ROOT / "site.js").read_bytes() + (ROOT / "visitors.js").read_bytes()).hexdigest()[:8]  # stops browsers from using an old style.css
+VERSION = hashlib.md5((ROOT / "style.css").read_bytes() + (ROOT / "site.js").read_bytes() + (ROOT / "visitors.js").read_bytes() + (ROOT / "assets/world.json").read_bytes()).hexdigest()[:8]  # stops browsers from using old copies of these files
 TODAY = datetime.date.today()
 UPDATED = f"{TODAY:%B} {TODAY.day}, {TODAY.year}"  # footer date, set each time the site is built
 SCHOLAR = "https://scholar.google.com/citations?user=srdoAC8AAAAJ&amp;hl=en"

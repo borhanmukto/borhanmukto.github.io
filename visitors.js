@@ -2,6 +2,7 @@
 (() => {
   const box = document.getElementById('visitors');
   if (!box) return;
+  const version = document.currentScript.src.split('?')[1] || ''; // changes with every new design, set by build.py
   const $ = s => box.querySelector(s), $$ = s => box.querySelectorAll(s);
   const make = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
   const num = n => n.toLocaleString('en-US');
@@ -183,13 +184,13 @@
   let width = innerWidth, timer;
   addEventListener('resize', () => { if (data && innerWidth !== width) { width = innerWidth; clearTimeout(timer); timer = setTimeout(draw, 150); } });
 
-  // Load when the section is close. A GitHub job rewrites visitors.json every day.
+  // Load when the section is close. A GitHub job rewrites visitors.json every day, so always check for a newer copy.
   new IntersectionObserver(async (seen, watch) => {
     if (!seen.some(s => s.isIntersecting)) return;
     watch.disconnect();
-    const get = url => fetch(url).then(r => { if (!r.ok) throw r.status; return r.json(); });
+    const get = (url, how) => fetch(url, how).then(r => { if (!r.ok) throw r.status; return r.json(); });
     try {
-      const got = await Promise.all([get('visitors.json'), get('assets/world.json?v=3')]);
+      const got = await Promise.all([get('visitors.json', { cache: 'no-cache' }), get('assets/world.json?' + version)]);
       [data, world] = got;
       draw();
     } catch (e) { console.warn('Visitor numbers could not be loaded', e); }
