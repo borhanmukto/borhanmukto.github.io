@@ -52,8 +52,8 @@ APPS = [
     ("Keyword and topic extraction", "keywords.jpg", "Python notebook that loads PDFs for topic extraction", "Natural language processing that pulls keywords and topics out of PDFs.", "1vU9xiEt8BYODijlc4nYSVmpQN9SCf9za"),
 ]
 KAGGLE = [
-    ("Top 5%", 5, "Titanic passenger survival prediction", "15,000+ participants", "Kaggle-Titanic-Passenger-Survival-Prediction", "1DUiJJ4xPH5ClFE21XZQ3wbOVbqk_krs_"),
-    ("Top 11%", 11, "House price prediction using regression", "4,200+ participants", "Kaggle-House-Price-Prediction", "16GGi45-bugCJdqyO_vEcEG9AkYa6Y317"),
+    ("Titanic passenger survival prediction", "Kaggle-Titanic-Passenger-Survival-Prediction", "1DUiJJ4xPH5ClFE21XZQ3wbOVbqk_krs_"),
+    ("House price prediction using regression", "Kaggle-House-Price-Prediction", "16GGi45-bugCJdqyO_vEcEG9AkYa6Y317"),
 ]
 # Each job: dates, title, employer, then projects as (name, funding shown only on the CV, link, bullet points)
 JOBS = [
@@ -246,11 +246,11 @@ page("strength.html", "Predicting material strength", "Data-driven models for fi
 
 # ---------- Projects ----------
 apps = "".join(f'<article class="card"><img src="assets/{i}" alt="{a}" width="594" height="388"><div><h3>{t}</h3><p>{d}</p><p class="acts"><a href="{DRIVE % v}">{I["play"]}Watch demo</a></p></div></article>' for t, i, a, d, v in APPS)
-ranks = "".join(f'<article class="card"><div><p class="big">{b}</p><h3>{t}</h3><p>Kaggle, {n}</p><p class="acts"><a href="{GITHUB}/{r}">{I["code"]}Code</a><a href="{DRIVE % d}">{I["file"]}Notebook</a></p></div></article>' for b, w, t, n, r, d in KAGGLE)
+ranks = "".join(f'<article class="card"><div><h3>{t}</h3><p class="acts"><a href="{GITHUB}/{r}">{I["code"]}Code</a><a href="{DRIVE % d}">{I["file"]}Notebook</a></p></div></article>' for t, r, d in KAGGLE)
 page("projects.html", "Projects", "Lab tools, language model apps and machine learning projects by Borhan Uddin Rabbani.", f"""<section class="title"><h1>Projects</h1><p>Software for the lab, and machine learning beyond it.</p></section>
 <section class="sec"><h2>Research Tools</h2>{tool_cards()}</section>
 <section class="sec tint"><h2>Language Model Apps</h2><div class="cards three">{apps}</div></section>
-<section class="sec"><h2>Kaggle Competitions</h2><div class="cards two">{ranks}</div></section>""")
+<section class="sec"><h2>Kaggle Projects</h2><div class="cards two">{ranks}</div></section>""")
 
 # ---------- Experience ----------
 trips = "".join(f'<figure><img src="assets/{f}" alt="{a}" width="1000" height="{h}" loading="lazy"><figcaption>{c}</figcaption></figure>' for f, a, h, c in TRIPS)
