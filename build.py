@@ -1,6 +1,7 @@
 """Builds the site. Edit the text here, then run:  python build.py"""
-import datetime, html, pathlib
+import datetime, hashlib, html, pathlib
 ROOT = pathlib.Path(__file__).parent
+VERSION = hashlib.md5((ROOT / "style.css").read_bytes() + (ROOT / "site.js").read_bytes()).hexdigest()[:8]  # stops browsers from using an old style.css
 TODAY = datetime.date.today()
 UPDATED = f"{TODAY:%B} {TODAY.day}, {TODAY.year}"  # footer date, set each time the site is built
 SCHOLAR = "https://scholar.google.com/citations?user=srdoAC8AAAAJ&amp;hl=en"
@@ -153,7 +154,7 @@ def page(file, title, desc, body, here=None, script=True):
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400..700;1,400..700&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v={VERSION}">
 <script>try{{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}}catch{{}}</script>
 </head>
 <body>
@@ -163,7 +164,7 @@ def page(file, title, desc, body, here=None, script=True):
 {body}
 </main>
 <footer class="foot"><h2>Get in touch</h2><p>For research, collaboration or engineering work, email me at <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>{social()}<p class="small">© {TODAY.year} Borhan Uddin Rabbani. Last updated {UPDATED}.</p></footer>
-<script src="site.js"></script>
+<script src="site.js?v={VERSION}"></script>
 </body>
 </html>
 """)
@@ -215,7 +216,7 @@ def tool_cards():
 edu = "".join(f'<li class="card"><span>{I["cap"]}</span><div><h3>{t}</h3><p class="small">{w}</p><p>{o}</p></div></li>' for w, t, o in degrees())
 chips = "".join(f"<li>{x}</li>" for x in INTERESTS)
 trips = "".join(f'<figure><img src="assets/{f}" alt="{a}" width="1000" height="{h}" loading="lazy"><figcaption>{c}</figcaption></figure>' for f, a, h, c in TRIPS)
-work = "".join(f'<li><h3>{o}</h3><p class="small">{w}</p><p>{t}</p></li>' for w, t, o, _, _ in JOBS)
+work = "".join(f'<li><p class="when">{w}</p><h3>{o}</h3><p>{t}</p></li>' for w, t, o, _, _ in JOBS)
 
 # ---------- Home ----------
 page("index.html", "Home", "Borhan Uddin Rabbani, Ph.D. student in civil engineering at the University of Louisville. Cement-based materials and applied machine learning.", f"""<section class="hero"><div class="wrap">
