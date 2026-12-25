@@ -1,138 +1,60 @@
 {
  "site": {
-  "name": "Borhan Uddin Rabbani",
   "address": "https://borhanmukto.github.io/",
-  "analytics": "G-52NPL0F02X",
-  "share_image": "assets/headshot.jpg",
-  "icon": "assets/icon.svg",
-  "cv_download": "Borhan-Uddin-Rabbani-CV.pdf",
-  "footer_title": "Get in touch",
   "footer_text": "For research, collaboration or engineering work, email me at <a href=\"mailto:borhanr97@gmail.com\">borhanr97@gmail.com</a>.",
   "social": [
    {
-    "icon": "mail",
     "name": "Email",
+    "icon": "mail",
     "url": "mailto:borhanr97@gmail.com"
    },
    {
-    "icon": "cap",
     "name": "Google Scholar",
+    "icon": "cap",
     "url": "https://scholar.google.com/citations?user=srdoAC8AAAAJ&hl=en"
    },
    {
-    "icon": "orcid",
     "name": "ORCID",
+    "icon": "orcid",
     "url": "https://orcid.org/0009-0008-3316-3304"
    },
    {
-    "icon": "github",
     "name": "GitHub",
+    "icon": "github",
     "url": "https://github.com/borhanmukto"
    },
    {
-    "icon": "linkedin",
     "name": "LinkedIn",
+    "icon": "linkedin",
     "url": "https://www.linkedin.com/in/borhan-uddin-rabbani"
    }
-  ]
+  ],
+  "cv_download": "Borhan-Uddin-Rabbani-CV.pdf",
+  "footer_title": "Get in touch",
+  "analytics": "G-52NPL0F02X",
+  "share_image": "assets/headshot.jpg",
+  "name": "Borhan Uddin Rabbani",
+  "icon": "assets/icon.svg"
  },
- "menu": [
-  {
-   "text": "Bio",
-   "link": "index.html"
-  },
-  {
-   "text": "Research",
-   "link": "index.html#research"
-  },
-  {
-   "text": "Publications",
-   "link": "publications.html"
-  },
-  {
-   "text": "Projects",
-   "link": "projects.html"
-  },
-  {
-   "text": "CV",
-   "link": "cv.html"
-  }
- ],
  "pages": [
   {
-   "file": "index.html",
-   "kind": "home",
-   "title": "Home",
-   "desc": "Borhan Uddin Rabbani, Ph.D. student in civil engineering at the University of Louisville. Cement-based materials and applied machine learning.",
-   "menu": "",
-   "photo": {
-    "img": "assets/portrait-large.jpg",
-    "alt": "Borhan Uddin Rabbani sitting on a stone wall below El Capitan in the Guadalupe Mountains",
-    "w": 1500,
-    "h": 2000
-   },
-   "role": "Ph.D. Student and Graduate Fellow",
-   "place": "J.B. Speed School of Engineering<br>University of Louisville",
-   "bio": [
-    {
-     "type": "text",
-     "title": "Professional Summary",
-     "icon": "card",
-     "blocks": [
-      {
-       "t": "p",
-       "html": "I’m a civil engineer who tests cement-based materials in the lab and builds machine learning models that predict how they behave. I have over 3.5 years of experience across industry and university research, from construction planning and water resources to AI-based research collaborations."
-      },
-      {
-       "t": "button",
-       "icon": "file",
-       "text": "Download CV",
-       "url": "cv.pdf",
-       "download": "Borhan-Uddin-Rabbani-CV.pdf"
-      }
-     ]
-    },
-    {
-     "type": "degrees",
-     "title": "Education",
-     "icon": "cap"
-    },
-    {
-     "type": "jobs",
-     "title": "Experience",
-     "icon": "work"
-    },
-    {
-     "type": "chips",
-     "title": "Interests",
-     "icon": "spark",
-     "items": [
-      "Cement-based materials",
-      "Superabsorbent polymers",
-      "Biochar composites",
-      "Machine learning",
-      "Large language models"
-     ]
-    }
-   ],
    "sections": [
     {
-     "type": "text",
-     "title": "My Research",
      "id": "research",
+     "title": "My Research",
      "blocks": [
       {
        "t": "p",
-       "html": "I want to know how water gets into cement-based materials, and how to predict a mix’s strength before it is cast. At Texas State University I used sensors embedded in mortar to follow moisture, and tested superabsorbent polymer (SAP) as a way to slow it."
+       "html": "My research interest lies in cement-based materials and long-term durability of cementitious composites. At Texas State University I used resistivity and humidity sensors embedded in mortar to follow moisture progression, and tested superabsorbent polymer (SAP) as a way to slow it."
       },
       {
        "t": "p",
        "html": "At the University of Louisville I’m now working on biochar-modified cementitious composites and their applications."
       }
-     ]
+     ],
+     "type": "text"
     },
     {
-     "type": "featured",
      "title": "Featured Publications",
      "items": [
       {
@@ -142,9 +64,10 @@
        "topic": "strength"
       }
      ],
+     "type": "featured",
      "more": {
-      "text": "All publications",
-      "url": "publications.html"
+      "url": "publications.html",
+      "text": "All publications"
      }
     },
     {
@@ -173,59 +96,107 @@
      "type": "tools",
      "title": "Research Tools",
      "more": {
-      "text": "All projects",
-      "url": "projects.html"
+      "url": "projects.html",
+      "text": "All projects"
      }
     },
     {
-     "type": "photos",
-     "title": "Outside Work",
      "lead": "In my free time I read about emerging technologies, economics and geopolitics. I also like to travel, from Boga Lake in Bangladesh to the canyons and mountains of West Texas.",
+     "title": "Outside Work",
      "items": [
       {
+       "w": 1000,
        "img": "assets/trip-canyon.jpg",
        "alt": "Borhan on a sandy river bank in front of a deep canyon",
-       "w": 1000,
-       "h": 750,
-       "caption": "Santa Elena Canyon, Big Bend"
+       "caption": "Santa Elena Canyon, Big Bend",
+       "h": 750
       },
       {
+       "w": 1000,
        "img": "assets/trip-guadalupe.jpg",
        "alt": "Borhan leaning on the Guadalupe Mountains National Park sign",
-       "w": 1000,
-       "h": 750,
-       "caption": "Guadalupe Mountains National Park"
+       "caption": "Guadalupe Mountains National Park",
+       "h": 750
       },
       {
+       "w": 1000,
        "img": "assets/boga-lake.jpg",
        "alt": "Borhan in a hat, holding up a peace sign beside a lake",
-       "w": 1000,
-       "h": 665,
-       "caption": "Boga Lake, Bangladesh"
+       "caption": "Boga Lake, Bangladesh",
+       "h": 665
       },
       {
+       "w": 1000,
        "img": "assets/trip-trail.jpg",
        "alt": "Borhan on a trail below a rocky ridge under a blue sky",
-       "w": 1000,
-       "h": 750,
-       "caption": "On the trail in the Guadalupe Mountains"
+       "caption": "On the trail in the Guadalupe Mountains",
+       "h": 750
       }
-     ]
+     ],
+     "type": "photos"
     },
     {
      "type": "visitors",
      "title": "Visitors"
     }
-   ]
+   ],
+   "menu": "",
+   "role": "Ph.D. Student and Graduate Fellow",
+   "file": "index.html",
+   "title": "Home",
+   "bio": [
+    {
+     "blocks": [
+      {
+       "t": "p",
+       "html": "I’m a civil engineer who tests cement-based materials in the lab and builds machine learning models that predict how they behave. I have over 3.5 years of experience across industry and university research, from construction planning to AI-based research collaborations."
+      },
+      {
+       "text": "Download CV",
+       "icon": "file",
+       "url": "cv.pdf",
+       "download": "Borhan-Uddin-Rabbani-CV.pdf",
+       "t": "button"
+      }
+     ],
+     "title": "Professional Summary",
+     "icon": "card",
+     "type": "text"
+    },
+    {
+     "type": "degrees",
+     "title": "Education",
+     "icon": "cap"
+    },
+    {
+     "type": "jobs",
+     "title": "Experience",
+     "icon": "work"
+    },
+    {
+     "title": "Interests",
+     "icon": "spark",
+     "type": "chips",
+     "items": [
+      "Cement-based materials",
+      "Superabsorbent polymers",
+      "Biochar composites",
+      "Machine learning",
+      "Large language models"
+     ]
+    }
+   ],
+   "kind": "home",
+   "photo": {
+    "w": 1500,
+    "img": "assets/portrait-large.jpg",
+    "alt": "Borhan Uddin Rabbani sitting on a stone wall below El Capitan in the Guadalupe Mountains",
+    "h": 2000
+   },
+   "desc": "Borhan Uddin Rabbani, Ph.D. student in civil engineering at the University of Louisville. Cement-based materials and applied machine learning.",
+   "place": "J.B. Speed School of Engineering<br>University of Louisville"
   },
   {
-   "file": "publications.html",
-   "kind": "page",
-   "title": "Publications",
-   "heading": "Publications",
-   "desc": "Journal articles, technical reports and conference presentations by Borhan Uddin Rabbani.",
-   "menu": "",
-   "intro": "Also on <a href=\"https://scholar.google.com/citations?user=srdoAC8AAAAJ&amp;hl=en\">Google Scholar</a> and <a href=\"https://orcid.org/0009-0008-3316-3304\">ORCID</a>.",
    "sections": [
     {
      "type": "timeline",
@@ -237,16 +208,16 @@
       "performance-of-sap-modified-mortar-in-re"
      ]
     }
-   ]
+   ],
+   "menu": "",
+   "file": "publications.html",
+   "title": "Publications",
+   "intro": "Also on <a href=\"https://scholar.google.com/citations?user=srdoAC8AAAAJ&amp;hl=en\">Google Scholar</a> and <a href=\"https://orcid.org/0009-0008-3316-3304\">ORCID</a>.",
+   "kind": "page",
+   "heading": "Publications",
+   "desc": "Journal articles, technical reports and conference presentations by Borhan Uddin Rabbani."
   },
   {
-   "file": "moisture.html",
-   "kind": "page",
-   "title": "Moisture in mortar",
-   "heading": "Moisture in Mortar",
-   "desc": "Tracking moisture in mortar with embedded sensors and superabsorbent polymer.",
-   "menu": "index.html#research",
-   "intro": "Following water with embedded sensors, and slowing it with a polymer that swells.",
    "sections": [
     {
      "type": "article",
@@ -254,7 +225,7 @@
      "blocks": [
       {
        "t": "p",
-       "html": "Superabsorbent polymer (SAP) particles swell when they meet water, which can hold back moisture as it moves through mortar. The 2026 <em>Polymers</em> paper asked whether simple electrical-resistance sensors can follow that movement in uncracked mortar."
+       "html": "Superabsorbent polymer (SAP) particles swell when they absorb water, which can hold back moisture as it moves through mortar. The 2026 <em>Polymers</em> paper investigated whether simple electrical-resistance sensors can follow that movement in uncracked mortar."
       },
       {
        "t": "p",
@@ -264,18 +235,18 @@
        "t": "compare",
        "items": [
         {
+         "label": "Plain mortar",
          "img": "assets/mortar-control.svg",
          "alt": "Plain mortar, wet down to 51 millimeters",
          "big": "51 mm",
-         "label": "Plain mortar",
          "w": 400,
          "h": 400
         },
         {
+         "label": "With 0.25 wt% SAP",
          "img": "assets/mortar-sap.svg",
          "alt": "Mortar with superabsorbent polymer, wet down to 43 millimeters",
          "big": "43 mm",
-         "label": "With 0.25 wt% SAP",
          "w": 400,
          "h": 400
         }
@@ -296,7 +267,7 @@
       },
       {
        "t": "p",
-       "html": "At Texas State University I also worked on a self-sealing concrete project funded by the U.S. Department of Transportation, which aims to make coastal structures last longer."
+       "html": "At Texas State University I worked on a self-sealing concrete project funded by the U.S. Department of Transportation, which aims to make coastal structures last longer."
       },
       {
        "t": "h2",
@@ -309,16 +280,16 @@
       }
      ]
     }
-   ]
+   ],
+   "menu": "index.html#research",
+   "file": "moisture.html",
+   "title": "Moisture in mortar",
+   "intro": "Following water with embedded sensors, and slowing it with a polymer that swells.",
+   "kind": "page",
+   "heading": "Moisture in Mortar",
+   "desc": "Tracking moisture in mortar with embedded sensors and superabsorbent polymer."
   },
   {
-   "file": "strength.html",
-   "kind": "page",
-   "title": "Predicting material strength",
-   "heading": "Predicting Material Strength",
-   "desc": "Data-driven models for fiber-reinforced and LC3 cement materials.",
-   "menu": "index.html#research",
-   "intro": "Models that learn from earlier tests, so fewer mixes have to be cast and broken.",
    "sections": [
     {
      "type": "article",
@@ -333,12 +304,12 @@
        "html": "Engineered cementitious composites (ECC) use short fibers to bridge cracks and hold the material together. With co-authors, I worked on data-driven models of the mechanical properties of ECC made with polyethylene fibers."
       },
       {
-       "t": "photo",
+       "w": 640,
        "img": "assets/art-fibre.svg",
        "alt": "Drawing of pale fibers bridging a crack in a cement composite",
-       "w": 640,
+       "caption": "Fibers bridging a crack (illustration)",
        "h": 720,
-       "caption": "Fibers bridging a crack (illustration)"
+       "t": "photo"
       },
       {
        "t": "h2",
@@ -352,9 +323,9 @@
        "t": "links",
        "links": [
         {
+         "url": "https://github.com/borhanmukto/LC3-Concrete",
          "icon": "code",
-         "text": "LC3 app code",
-         "url": "https://github.com/borhanmukto/LC3-Concrete"
+         "text": "LC3 app code"
         }
        ]
       },
@@ -369,127 +340,132 @@
       }
      ]
     }
-   ]
+   ],
+   "menu": "index.html#research",
+   "file": "strength.html",
+   "title": "Predicting material strength",
+   "intro": "Models that learn from earlier tests, so fewer mixes have to be cast and broken.",
+   "kind": "page",
+   "heading": "Predicting Material Strength",
+   "desc": "Data-driven models for fiber-reinforced and LC3 cement materials."
   },
   {
-   "file": "projects.html",
-   "kind": "page",
-   "title": "Projects",
-   "heading": "Projects",
-   "desc": "Lab tools, language model apps and machine learning projects by Borhan Uddin Rabbani.",
-   "menu": "",
-   "intro": "Software for the lab, and machine learning beyond it.",
    "sections": [
     {
      "type": "tools",
      "title": "Research Tools"
     },
     {
-     "type": "cards",
      "title": "Language Model Apps",
      "columns": 3,
+     "type": "cards",
      "items": [
       {
-       "title": "RAG chatbot",
-       "link": "",
-       "text": "Answers questions from a folder of PDFs using a language model.",
        "img": "assets/chat-pdf.jpg",
        "alt": "Chat with your PDFs app with upload and question fields",
-       "w": 594,
+       "title": "RAG chatbot",
        "h": 388,
+       "link": "",
+       "text": "Answers questions from a folder of PDFs using a language model.",
        "links": [
         {
+         "url": "https://drive.google.com/file/d/10xZHu4ud5kbQaEi9mKrVn3Vt9J1DXR7d/view",
          "icon": "play",
-         "text": "Watch demo",
-         "url": "https://drive.google.com/file/d/10xZHu4ud5kbQaEi9mKrVn3Vt9J1DXR7d/view"
+         "text": "Watch demo"
         }
-       ]
+       ],
+       "w": 594
       },
       {
-       "title": "Domain-specific chatbot",
-       "link": "",
-       "text": "A custom OpenAI chatbot that helps build fine-tuning data for Llama 2.",
        "img": "assets/dataset-builder.jpg",
        "alt": "Fine-tune Dataset Builder for Llama-2 chat screen",
-       "w": 594,
+       "title": "Domain-specific chatbot",
        "h": 388,
+       "link": "",
+       "text": "A custom OpenAI chatbot that helps build fine-tuning data for Llama 2.",
        "links": [
         {
+         "url": "https://drive.google.com/file/d/1TC17nKC_NzfvgjNVGducXWR9R22lfIGi/view",
          "icon": "play",
-         "text": "Watch demo",
-         "url": "https://drive.google.com/file/d/1TC17nKC_NzfvgjNVGducXWR9R22lfIGi/view"
+         "text": "Watch demo"
         }
-       ]
+       ],
+       "w": 594
       },
       {
-       "title": "Keyword and topic extraction",
-       "link": "",
-       "text": "Natural language processing that pulls keywords and topics out of PDFs.",
        "img": "assets/keywords.jpg",
        "alt": "Python notebook that loads PDFs for topic extraction",
-       "w": 594,
+       "title": "Keyword and topic extraction",
        "h": 388,
+       "link": "",
+       "text": "Natural language processing that pulls keywords and topics out of PDFs.",
        "links": [
         {
+         "url": "https://drive.google.com/file/d/1vU9xiEt8BYODijlc4nYSVmpQN9SCf9za/view",
          "icon": "play",
-         "text": "Watch demo",
-         "url": "https://drive.google.com/file/d/1vU9xiEt8BYODijlc4nYSVmpQN9SCf9za/view"
+         "text": "Watch demo"
         }
-       ]
+       ],
+       "w": 594
       }
      ]
     },
     {
-     "type": "cards",
      "title": "Kaggle Projects",
      "columns": 2,
+     "type": "cards",
      "items": [
       {
-       "title": "Titanic passenger survival prediction",
-       "link": "",
        "text": "",
        "links": [
         {
+         "url": "https://github.com/borhanmukto/Kaggle-Titanic-Passenger-Survival-Prediction",
          "icon": "code",
-         "text": "Code",
-         "url": "https://github.com/borhanmukto/Kaggle-Titanic-Passenger-Survival-Prediction"
+         "text": "Code"
         },
         {
+         "url": "https://drive.google.com/file/d/1DUiJJ4xPH5ClFE21XZQ3wbOVbqk_krs_/view",
          "icon": "file",
-         "text": "Notebook",
-         "url": "https://drive.google.com/file/d/1DUiJJ4xPH5ClFE21XZQ3wbOVbqk_krs_/view"
+         "text": "Notebook"
         }
-       ]
+       ],
+       "title": "Titanic passenger survival prediction",
+       "link": ""
       },
       {
-       "title": "House price prediction using regression",
-       "link": "",
        "text": "",
        "links": [
         {
+         "url": "https://github.com/borhanmukto/Kaggle-House-Price-Prediction",
          "icon": "code",
-         "text": "Code",
-         "url": "https://github.com/borhanmukto/Kaggle-House-Price-Prediction"
+         "text": "Code"
         },
         {
+         "url": "https://drive.google.com/file/d/16GGi45-bugCJdqyO_vEcEG9AkYa6Y317/view",
          "icon": "file",
-         "text": "Notebook",
-         "url": "https://drive.google.com/file/d/16GGi45-bugCJdqyO_vEcEG9AkYa6Y317/view"
+         "text": "Notebook"
         }
-       ]
+       ],
+       "title": "House price prediction using regression",
+       "link": ""
       }
      ]
     }
-   ]
+   ],
+   "menu": "",
+   "file": "projects.html",
+   "title": "Projects",
+   "intro": "Software for the lab, and machine learning beyond it.",
+   "kind": "page",
+   "heading": "Projects",
+   "desc": "Lab tools, language model apps and machine learning projects by Borhan Uddin Rabbani."
   },
   {
-   "file": "cv.html",
-   "kind": "cv",
-   "title": "CV",
-   "desc": "Curriculum vitae of Borhan Uddin Rabbani.",
-   "menu": "",
    "subtitle": "Ph.D. Student and Graduate Fellow, University of Louisville",
+   "menu": "",
    "contact": "borhanr97@gmail.com | borhanmukto.github.io | ORCID 0009-0008-3316-3304",
+   "file": "cv.html",
+   "title": "CV",
    "sections": [
     {
      "type": "degrees",
@@ -500,9 +476,9 @@
      "title": "Experience"
     },
     {
-     "type": "rows",
      "title": "Awards",
      "dated": true,
+     "type": "rows",
      "items": [
       {
        "when": "Fall 2026 to Summer 2028",
@@ -517,21 +493,21 @@
      ]
     },
     {
-     "type": "papers",
      "title": "Publications",
+     "order": [],
+     "type": "papers",
      "kinds": [
       "Journal",
       "Report"
-     ],
-     "order": []
+     ]
     },
     {
-     "type": "papers",
      "title": "Presentations",
+     "order": [],
+     "type": "papers",
      "kinds": [
       "Presentation"
-     ],
-     "order": []
+     ]
     },
     {
      "type": "text",
@@ -548,9 +524,9 @@
      "title": "Research Software"
     },
     {
-     "type": "rows",
      "title": "Skills",
      "dated": false,
+     "type": "rows",
      "items": [
       {
        "when": "Lab methods",
@@ -574,244 +550,268 @@
       }
      ]
     }
-   ]
+   ],
+   "kind": "cv",
+   "desc": "Curriculum vitae of Borhan Uddin Rabbani."
   }
  ],
  "papers": [
   {
    "id": "monitoring-short-term-moisture-progressi",
-   "title": "Monitoring Short-Term Moisture Progression in Superabsorbent Polymer-Modified Mortar Using Hygro-Electrical Measurements",
-   "authors": "<strong>Borhan Uddin Rabbani</strong>, Jung Heum Yeon",
-   "venue": "<em>Polymers</em>, 18(21), 2609",
-   "year": "2026",
-   "date": "October 2026",
-   "kind": "Journal",
-   "topic": "moisture",
    "doi": "10.3390/polym18212609",
+   "art": "assets/art-water.svg",
+   "authors": "<strong>Borhan Uddin Rabbani</strong>, Jung Heum Yeon",
    "url": "",
    "bib": "@article{rabbani2026moisture,\n  title={Monitoring Short-Term Moisture Progression in Superabsorbent Polymer-Modified Mortar Using Hygro-Electrical Measurements},\n  author={Rabbani, Borhan Uddin and Yeon, Jung Heum},\n  journal={Polymers},\n  volume={18},\n  number={21},\n  pages={2609},\n  year={2026},\n  doi={10.3390/polym18212609}\n}",
-   "art": "assets/art-water.svg"
+   "title": "Monitoring Short-Term Moisture Progression in Superabsorbent Polymer-Modified Mortar Using Hygro-Electrical Measurements",
+   "topic": "moisture",
+   "date": "October 2026",
+   "venue": "<em>Polymers</em>, 18(21), 2609",
+   "year": "2026",
+   "kind": "Journal"
   },
   {
    "id": "data-driven-modeling-of-mechanical-prope",
-   "title": "Data-driven modeling of mechanical properties in polyethylene fiber-based engineered cementitious composites (PE-ECC)",
-   "authors": "Md Mehedi Hasan, Md Nasir Uddin, Md Sagar Akon, Abba Bashir, <strong>Borhan Uddin Rabbani</strong>",
-   "venue": "<em>Asian Journal of Civil Engineering</em>, 27(9), 4303–4334",
-   "year": "2026",
-   "date": "May 2026",
-   "kind": "Journal",
-   "topic": "strength",
    "doi": "10.1007/s42107-026-01724-5",
+   "art": "assets/art-fibre.svg",
+   "authors": "Md Mehedi Hasan, Md Nasir Uddin, Md Sagar Akon, Abba Bashir, <strong>Borhan Uddin Rabbani</strong>",
    "url": "",
    "bib": "@article{hasan2026peecc,\n  title={Data-driven modeling of mechanical properties in polyethylene fiber-based engineered cementitious composites (PE-ECC)},\n  author={Hasan, Md Mehedi and Uddin, Md Nasir and Akon, Md Sagar and Bashir, Abba and Rabbani, Borhan Uddin},\n  journal={Asian Journal of Civil Engineering},\n  volume={27},\n  number={9},\n  pages={4303--4334},\n  year={2026},\n  doi={10.1007/s42107-026-01724-5}\n}",
-   "art": "assets/art-fibre.svg"
+   "title": "Data-driven modeling of mechanical properties in polyethylene fiber-based engineered cementitious composites (PE-ECC)",
+   "topic": "strength",
+   "date": "May 2026",
+   "venue": "<em>Asian Journal of Civil Engineering</em>, 27(9), 4303–4334",
+   "year": "2026",
+   "kind": "Journal"
   },
   {
    "id": "performance-of-sap-modified-mortar-in-re",
-   "title": "Performance of SAP-Modified Mortar in Reducing Water Flow Through Cracks Under Repeated Moisture Exposure",
-   "authors": "Aditi Roy, <strong>Borhan Uddin Rabbani</strong>, Jung Heum Yeon",
-   "venue": "Presentation at the 18th International Congress on Polymers in Concrete (ICPIC 2026)",
-   "year": "2026",
-   "date": "",
-   "kind": "Presentation",
-   "topic": "moisture",
    "doi": "",
+   "art": "assets/mortar-control.svg",
+   "authors": "Aditi Roy, <strong>Borhan Uddin Rabbani</strong>, Jung Heum Yeon",
    "url": "",
    "bib": "",
-   "art": "assets/mortar-control.svg"
+   "title": "Performance of SAP-Modified Mortar in Reducing Water Flow Through Cracks Under Repeated Moisture Exposure",
+   "topic": "moisture",
+   "date": "",
+   "venue": "Presentation at the 18th International Congress on Polymers in Concrete (ICPIC 2026)",
+   "year": "2026",
+   "kind": "Presentation"
   },
   {
    "id": "self-sealing-concrete-to-enhance-durabil",
-   "title": "Self-Sealing Concrete to Enhance Durability and Longevity of Coastal Concrete Infrastructure Under Corrosive Environment",
-   "authors": "Aditi Roy, <strong>Borhan Uddin Rabbani</strong>, Jung Heum Yeon",
-   "venue": "Technical report 2401-01, Texas State University, for the U.S. Department of Transportation",
-   "year": "2026",
-   "date": "August 2026",
-   "kind": "Report",
-   "topic": "moisture",
    "doi": "",
+   "art": "assets/mortar-sap.svg",
+   "authors": "Aditi Roy, <strong>Borhan Uddin Rabbani</strong>, Jung Heum Yeon",
    "url": "https://rosap.ntl.bts.gov/view/dot/94693",
    "bib": "@techreport{roy2026selfsealing,\n  title={Self-Sealing Concrete to Enhance Durability and Longevity of Coastal Concrete Infrastructure Under Corrosive Environment},\n  author={Roy, Aditi and Rabbani, Borhan Uddin and Yeon, Jung Heum},\n  institution={Texas State University},\n  number={2401-01},\n  year={2026},\n  url={https://rosap.ntl.bts.gov/view/dot/94693}\n}",
-   "art": "assets/mortar-sap.svg"
+   "title": "Self-Sealing Concrete to Enhance Durability and Longevity of Coastal Concrete Infrastructure Under Corrosive Environment",
+   "topic": "moisture",
+   "date": "August 2026",
+   "venue": "Technical report 2401-01, Texas State University, for the U.S. Department of Transportation",
+   "year": "2026",
+   "kind": "Report"
+  }
+ ],
+ "menu": [
+  {
+   "link": "index.html",
+   "text": "Bio"
+  },
+  {
+   "link": "index.html#research",
+   "text": "Research"
+  },
+  {
+   "link": "publications.html",
+   "text": "Publications"
+  },
+  {
+   "link": "projects.html",
+   "text": "Projects"
+  },
+  {
+   "link": "cv.html",
+   "text": "CV"
   }
  ],
  "topics": [
   {
-   "key": "moisture",
-   "name": "Moisture in mortar",
-   "page": "moisture.html",
    "art": "assets/art-water.svg",
+   "key": "moisture",
    "alt": "Drawing of water moving down through mortar past swollen polymer particles",
-   "line": "Embedded sensors follow water through mortar, with and without a polymer that swells when wet. After 144 hours the moisture front had reached 51 mm in plain mortar and 43 mm in the mix with polymer."
+   "name": "Moisture in mortar",
+   "line": "Embedded sensors follow water through mortar, with and without a polymer that swells when wet. After 144 hours the moisture front had reached 51 mm in plain mortar and 43 mm in the mix with polymer.",
+   "page": "moisture.html"
   },
   {
-   "key": "strength",
-   "name": "Predicting material strength",
-   "page": "strength.html",
    "art": "assets/art-fibre.svg",
+   "key": "strength",
    "alt": "Drawing of pale fibers bridging a crack in a cement composite",
-   "line": "Data-driven models of the mechanical properties of engineered cementitious composites made with polyethylene fibers."
+   "name": "Predicting material strength",
+   "line": "Data-driven models of the mechanical properties of engineered cementitious composites made with polyethylene fibers.",
+   "page": "strength.html"
   }
  ],
  "jobs": [
   {
-   "when": "August 2026 to present",
-   "title": "Graduate Fellow",
-   "org": "University of Louisville",
    "employer": "J.B. Speed School of Engineering, Department of Civil and Environmental Engineering, University of Louisville, KY",
+   "title": "Graduate Fellow",
+   "when": "August 2026 to present",
+   "org": "University of Louisville",
    "projects": []
   },
   {
-   "when": "January 2025 to June 2026",
-   "title": "Graduate Research Assistant",
-   "org": "Texas State University",
    "employer": "Ingram School of Engineering, Texas State University, San Marcos, TX",
+   "title": "Graduate Research Assistant",
+   "when": "January 2025 to June 2026",
+   "org": "Texas State University",
    "projects": [
     {
-     "name": "Self-sealing concrete for coastal infrastructure (CREATE, U.S. Department of Transportation)",
-     "funding": "$99,942",
-     "url": "https://create.engineering.txst.edu/research/t1/txst-concrete-seal.html",
      "points": [
       "Characterized superabsorbent polymers (SAP) using SEM and a particle size analyzer.",
       "Analyzed the microstructure of SAP-modified mortar using SEM and MIP.",
       "Measured the mechanical strength of mortars to ASTM C348 and ASTM C349.",
       "Built the test setup and ran experiments on short-term moisture diffusivity in SAP-modified mortars."
-     ]
+     ],
+     "funding": "$99,942",
+     "name": "Self-sealing concrete for coastal infrastructure (CREATE, U.S. Department of Transportation)",
+     "url": "https://create.engineering.txst.edu/research/t1/txst-concrete-seal.html"
     },
     {
-     "name": "Static and dynamic test of a 345 kV lattice tower (Lower Colorado River Authority)",
-     "funding": "$156,883",
-     "url": "",
      "points": [
       "Reviewed the literature for the full-scale test of the lattice transmission tower.",
       "Drafted the field test setup plans in AutoCAD."
-     ]
+     ],
+     "funding": "$156,883",
+     "name": "Static and dynamic test of a 345 kV lattice tower (Lower Colorado River Authority)",
+     "url": ""
     }
    ]
   },
   {
-   "when": "September 2024 to December 2024",
-   "title": "Graduate Instructional Assistant",
-   "org": "Texas State University",
    "employer": "Ingram School of Engineering, Texas State University, San Marcos, TX",
+   "title": "Graduate Instructional Assistant",
+   "when": "September 2024 to December 2024",
+   "org": "Texas State University",
    "projects": [
     {
-     "name": "",
-     "funding": "",
-     "url": "",
      "points": [
       "Proctored exams and graded quizzes for CE 4350, Design of Prestressed Concrete Infrastructure."
-     ]
+     ],
+     "funding": "",
+     "name": "",
+     "url": ""
     }
    ]
   },
   {
-   "when": "December 2023 to August 2024",
-   "title": "Jr. Water Resource Engineer",
-   "org": "Indetechs Software Ltd.",
    "employer": "Indetechs Software Ltd., Dhaka, Bangladesh",
+   "title": "Jr. Water Resource Engineer",
+   "when": "December 2023 to August 2024",
+   "org": "Indetechs Software Ltd.",
    "projects": [
     {
-     "name": "CLIMAS, a climate change citizen engagement toolbox (Horizon Europe)",
-     "funding": "",
-     "url": "https://cordis.europa.eu/project/id/101094021",
      "points": [
       "Developed a retrieval-augmented generation (RAG) pipeline with LangChain and the Llama 2 7B, Mistral 7B and Phi-3.1 mini language models.",
       "Developed local RAG systems with Llama 2 to retrieve data from the project’s work packages.",
       "Developed the methodological framework for a disaster response and prediction web tool using machine learning and natural language processing.",
       "Developed a topic extraction tool and deployed it with Streamlit."
-     ]
+     ],
+     "funding": "",
+     "name": "CLIMAS, a climate change citizen engagement toolbox (Horizon Europe)",
+     "url": "https://cordis.europa.eu/project/id/101094021"
     },
     {
-     "name": "C2IMPRESS, Co-Creation Co-Design Framework (Horizon Europe)",
-     "funding": "",
-     "url": "https://citizentone.com/it/co-creation-co-design-guideline",
      "points": [
       "Developed the framework’s toolbox for inclusive disaster management strategies and resilience plans."
-     ]
+     ],
+     "funding": "",
+     "name": "C2IMPRESS, Co-Creation Co-Design Framework (Horizon Europe)",
+     "url": "https://citizentone.com/it/co-creation-co-design-guideline"
     }
    ]
   },
   {
-   "when": "January 2022 to July 2022",
-   "title": "Planning Engineer",
-   "org": "Mir Real Estate Ltd.",
    "employer": "Mir Real Estate Ltd., Dhaka, Bangladesh",
+   "title": "Planning Engineer",
+   "when": "January 2022 to July 2022",
+   "org": "Mir Real Estate Ltd.",
    "projects": [
     {
-     "name": "",
-     "funding": "",
-     "url": "",
      "points": [
       "Prepared construction schedules and material plans with project managers and the BOQ and procurement departments.",
       "Supervised construction of reinforced concrete buildings at various project stages.",
       "Worked with structural engineers on drawing reviews and design changes.",
       "Prepared weekly and monthly technical progress reports to track status and flag concerns.",
       "Coordinated site and office teams, and communicated with clients."
-     ]
+     ],
+     "funding": "",
+     "name": "",
+     "url": ""
     }
    ]
   }
  ],
+ "tools": [
+  {
+   "text": "Predicts the compressive strength of limestone calcined clay cement mixes, one at a time or from a spreadsheet. It warns when a mix falls outside the range the models were trained on.",
+   "links": [
+    {
+     "url": "https://github.com/borhanmukto/LC3-Concrete",
+     "icon": "code",
+     "text": "Code"
+    }
+   ],
+   "title": "LC3 strength predictor",
+   "link": "https://github.com/borhanmukto/LC3-Concrete"
+  },
+  {
+   "text": "Records live readings from a lab scale straight to Excel. I used this to collect data during my masters at TxSt.",
+   "links": [
+    {
+     "url": "https://github.com/borhanmukto/OHAUS-Serial_Data_Logger",
+     "icon": "code",
+     "text": "Code"
+    }
+   ],
+   "title": "Ohaus serial data logger",
+   "link": "https://github.com/borhanmukto/OHAUS-Serial_Data_Logger"
+  },
+  {
+   "text": "Cleans, combines and time-averages raw scale data from desorption tests.",
+   "links": [
+    {
+     "url": "https://github.com/borhanmukto/desorption-test-data-analysis",
+     "icon": "code",
+     "text": "Code"
+    }
+   ],
+   "title": "Desorption test data analysis",
+   "link": "https://github.com/borhanmukto/desorption-test-data-analysis"
+  }
+ ],
  "degrees": [
   {
-   "when": "August 2026 to present",
    "title": "Ph.D. in Civil Engineering",
+   "when": "August 2026 to present",
    "org": "University of Louisville",
    "cgpa": "4.0",
    "everywhere": true
   },
   {
-   "when": "August 2024 to July 2026",
    "title": "M.S. in Civil Engineering",
+   "when": "August 2024 to July 2026",
    "org": "Texas State University",
-   "cgpa": "3.83/4.0",
+   "cgpa": "3.89/4.0",
    "everywhere": true
   },
   {
-   "when": "February 2016 to February 2021",
    "title": "B.S. in Civil Engineering",
+   "when": "February 2016 to February 2021",
    "org": "Bangladesh University of Engineering and Technology (BUET)",
    "cgpa": "3.41/4.0",
    "everywhere": false
-  }
- ],
- "tools": [
-  {
-   "title": "LC3 strength predictor",
-   "link": "https://github.com/borhanmukto/LC3-Concrete",
-   "text": "Predicts the compressive strength of limestone calcined clay cement mixes, one at a time or from a spreadsheet. It warns when a mix falls outside the range the models were trained on.",
-   "links": [
-    {
-     "icon": "code",
-     "text": "Code",
-     "url": "https://github.com/borhanmukto/LC3-Concrete"
-    }
-   ]
-  },
-  {
-   "title": "Ohaus serial data logger",
-   "link": "https://github.com/borhanmukto/OHAUS-Serial_Data_Logger",
-   "text": "Records live readings from a lab scale straight to Excel.",
-   "links": [
-    {
-     "icon": "code",
-     "text": "Code",
-     "url": "https://github.com/borhanmukto/OHAUS-Serial_Data_Logger"
-    }
-   ]
-  },
-  {
-   "title": "Desorption test data analysis",
-   "link": "https://github.com/borhanmukto/desorption-test-data-analysis",
-   "text": "Cleans, combines and time-averages raw scale data from desorption tests.",
-   "links": [
-    {
-     "icon": "code",
-     "text": "Code",
-     "url": "https://github.com/borhanmukto/desorption-test-data-analysis"
-    }
-   ]
   }
  ]
 }
