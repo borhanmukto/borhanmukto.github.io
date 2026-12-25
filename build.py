@@ -55,10 +55,10 @@ KAGGLE = [
     ("Titanic passenger survival prediction", "Kaggle-Titanic-Passenger-Survival-Prediction", "1DUiJJ4xPH5ClFE21XZQ3wbOVbqk_krs_"),
     ("House price prediction using regression", "Kaggle-House-Price-Prediction", "16GGi45-bugCJdqyO_vEcEG9AkYa6Y317"),
 ]
-# Each job: dates, title, employer, then projects as (name, funding shown only on the CV, link, bullet points)
+# Each job: dates, title, short name for the Bio page, full employer for the CV, then projects as (name, funding shown only on the CV, link, bullet points)
 JOBS = [
-    ("August 2026 to present", "Graduate Fellow", "J.B. Speed School of Engineering, Department of Civil and Environmental Engineering, University of Louisville, KY", []),
-    ("January 2025 to June 2026", "Graduate Research Assistant", "Ingram School of Engineering, Texas State University, San Marcos, TX", [
+    ("August 2026 to present", "Graduate Fellow", "University of Louisville", "J.B. Speed School of Engineering, Department of Civil and Environmental Engineering, University of Louisville, KY", []),
+    ("January 2025 to June 2026", "Graduate Research Assistant", "Texas State University", "Ingram School of Engineering, Texas State University, San Marcos, TX", [
         ("Self-sealing concrete for coastal infrastructure (CREATE, U.S. Department of Transportation)", "$99,942", "https://create.engineering.txst.edu/research/t1/txst-concrete-seal.html", [
             "Characterized superabsorbent polymers (SAP) using SEM and a particle size analyzer.",
             "Analyzed the microstructure of SAP-modified mortar using SEM and MIP.",
@@ -67,9 +67,9 @@ JOBS = [
         ("Static and dynamic test of a 345 kV lattice tower (Lower Colorado River Authority)", "$156,883", "", [
             "Reviewed the literature for the full-scale test of the lattice transmission tower.",
             "Drafted the field test setup plans in AutoCAD."])]),
-    ("September 2024 to December 2024", "Graduate Instructional Assistant", "Ingram School of Engineering, Texas State University, San Marcos, TX", [
+    ("September 2024 to December 2024", "Graduate Instructional Assistant", "Texas State University", "Ingram School of Engineering, Texas State University, San Marcos, TX", [
         ("", "", "", ["Proctored exams and graded quizzes for CE 4350, Design of Prestressed Concrete Infrastructure."])]),
-    ("December 2023 to August 2024", "Jr. Water Resource Engineer", "Indetechs Software Ltd., Dhaka, Bangladesh", [
+    ("December 2023 to August 2024", "Jr. Water Resource Engineer", "Indetechs Software Ltd.", "Indetechs Software Ltd., Dhaka, Bangladesh", [
         ("CLIMAS, a climate change citizen engagement toolbox (Horizon Europe)", "", "https://cordis.europa.eu/project/id/101094021", [
             "Developed a retrieval-augmented generation (RAG) pipeline with LangChain and the Llama 2 7B, Mistral 7B and Phi-3.1 mini language models.",
             "Developed local RAG systems with Llama 2 to retrieve data from the project’s work packages.",
@@ -77,7 +77,7 @@ JOBS = [
             "Developed a topic extraction tool and deployed it with Streamlit."]),
         ("C2IMPRESS, Co-Creation Co-Design Framework (Horizon Europe)", "", "https://citizentone.com/it/co-creation-co-design-guideline", [
             "Developed the framework’s toolbox for inclusive disaster management strategies and resilience plans."])]),
-    ("January 2022 to July 2022", "Planning Engineer", "Mir Real Estate Ltd., Dhaka, Bangladesh", [
+    ("January 2022 to July 2022", "Planning Engineer", "Mir Real Estate Ltd.", "Mir Real Estate Ltd., Dhaka, Bangladesh", [
         ("", "", "", [
             "Prepared construction schedules and material plans with project managers and the BOQ and procurement departments.",
             "Supervised construction of reinforced concrete buildings at various project stages.",
@@ -102,9 +102,8 @@ SKILLS = [
     ("Generative AI", "Large language models, retrieval-augmented generation (RAG), LangChain, Streamlit"),
 ]
 
-# Travel photos: file in assets, description for screen readers, height at 1000 wide, caption. The first one is the tall one.
+# Travel photos: file in assets, description for screen readers, height at 1000 wide, caption.
 TRIPS = [
-    ("trip-el-capitan.jpg", "Borhan sitting on a low stone wall with a cliff-topped mountain behind", 1400, "El Capitan, Guadalupe Mountains"),
     ("trip-canyon.jpg", "Borhan on a sandy river bank in front of a deep canyon", 750, "Santa Elena Canyon, Big Bend"),
     ("trip-guadalupe.jpg", "Borhan leaning on the Guadalupe Mountains National Park sign", 750, "Guadalupe Mountains National Park"),
     ("boga-lake.jpg", "Borhan in a hat, holding up a peace sign beside a lake", 665, "Boga Lake, Bangladesh"),
@@ -120,6 +119,7 @@ I = dict(
     card=ic('<path d="M3 5h18v14H3zM14 10h4M14 14h4M6 16c.5-2.500 5.500-2.500 6 0"/><circle cx="9" cy="10.500" r="2"/>'),
     file=ic('<path d="M6 3h8l4 4v14H6zM14 3v4h4M12 11v6M9.500 14.500L12 17l2.500-2.500"/>'),
     spark=ic('<path d="M10 4l1.800 5.200L17 11l-5.200 1.800L10 18l-1.800-5.200L3 11l5.200-1.800zM18 4v4M16 6h4M18.500 16v4M16.500 18h4"/>'),
+    work=ic('<path d="M3 8h18v11H3zM9 8V5h6v3M3 13h18"/>'),
     news=ic('<path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2h-1M7.500 9h6M7.500 12.500h6M7.500 16h4"/>'),
     quote=ic('<path d="M9 9h11v11H9zM5 15H4V4h11v1"/>'),
     link=ic('<path d="M9 15l6-6M8 11l-2.500 2.500a3.500 3.500 0 0 0 5 5L13 16M11 8l2.500-2.500a3.500 3.500 0 0 1 5 5L16 13"/>'),
@@ -132,7 +132,7 @@ I = dict(
 )
 
 # ---------- Building blocks ----------
-NAV = [("index.html", "Bio"), ("index.html#research", "Research"), ("publications.html", "Publications"), ("projects.html", "Projects"), ("experience.html", "Experience"), ("cv.html", "CV")]
+NAV = [("index.html", "Bio"), ("index.html#research", "Research"), ("publications.html", "Publications"), ("projects.html", "Projects"), ("cv.html", "CV")]
 
 def page(file, title, desc, body, here=None, script=True):
     nav = "".join(f'<a href="{h}"{" aria-current=page" if h == (here or file) else ""}>{t}</a>' for h, t in NAV)
@@ -194,9 +194,6 @@ def feature(key):
     p = next(p for p in PAPERS if p["topic"] == key and p["kind"] == "Journal"); t = TOPICS[key]
     return f"""<article class="card"><a href="{t['page']}" tabindex="-1" aria-hidden="true"><img src="assets/{t['art']}" alt="" width="640" height="720"></a><div><p class="tag">{t['name']}</p><h3><a href="{t['page']}">{p['title']}</a></h3><p>{t['line']}</p><p class="by">{p['venue'].split(',')[0]}, {p['year']}</p><p><a class="go" href="{t['page']}">Read more</a></p></div></article>"""
 
-def timeline(items):
-    return '<ol class="time">' + "".join(f"<li><p class='when'>{w}</p><h3>{t}</h3><p>{o}{'' if o.endswith(">") else "</p>"}</li>" for w, t, o in items) + "</ol>"
-
 def duties(projects, funding=False):
     out = ""
     for name, fund, url, points in projects:
@@ -207,7 +204,7 @@ def duties(projects, funding=False):
     return out
 
 def jobs(funding=False):
-    return [(w, t, f"{o}</p>{duties(d, funding)}") for w, t, o, d in JOBS]
+    return [(w, t, f"{o}</p>{duties(d, funding)}") for w, t, _, o, d in JOBS]
 
 def degrees(cv=False):
     return [(w, t, o + (f". CGPA&nbsp;{g}" if cv or public else "")) for w, t, o, g, public in DEGREES]
@@ -217,19 +214,22 @@ def tool_cards():
 
 edu = "".join(f'<li class="card"><span>{I["cap"]}</span><div><h3>{t}</h3><p class="small">{w}</p><p>{o}</p></div></li>' for w, t, o in degrees())
 chips = "".join(f"<li>{x}</li>" for x in INTERESTS)
-skills = "".join(f"<div><h3>{t}</h3><p>{d}</p></div>" for t, d in SKILLS)
+trips = "".join(f'<figure><img src="assets/{f}" alt="{a}" width="1000" height="{h}" loading="lazy"><figcaption>{c}</figcaption></figure>' for f, a, h, c in TRIPS)
+work = "".join(f'<li><h3>{o}</h3><p class="small">{w}</p><p>{t}</p></li>' for w, t, o, _, _ in JOBS)
 
 # ---------- Home ----------
 page("index.html", "Home", "Borhan Uddin Rabbani, Ph.D. student in civil engineering at the University of Louisville. Cement-based materials and applied machine learning.", f"""<section class="hero"><div class="wrap">
 <div class="profile"><img src="assets/portrait-large.jpg" alt="Borhan Uddin Rabbani sitting on a stone wall below El Capitan in the Guadalupe Mountains" width="1500" height="2000"><h1>Borhan Uddin Rabbani</h1><p class="role">Ph.D. Student and Graduate Fellow</p><p>J.B. Speed School of Engineering<br>University of Louisville</p>{social()}</div>
 <div class="bio">{head('card', 'Professional Summary')}<p>I’m a civil engineer who tests cement-based materials in the lab and builds machine learning models that predict how they behave. I have over 3.5 years of experience across industry and university research, from construction planning and water resources to AI-based research collaborations.</p><p><a class="btn" href="cv.pdf" download="Borhan-Uddin-Rabbani-CV.pdf">{I['file']}Download CV</a></p>
 {head('cap', 'Education')}<ul class="edu">{edu}</ul>
+{head('work', 'Experience')}<ul class="jobs">{work}</ul>
 {head('spark', 'Interests')}<ul class="chips">{chips}</ul></div>
 </div></section>
 <section class="sec narrow" id="research"><h2>My Research</h2><p>I want to know how water gets into cement-based materials, and how to predict a mix’s strength before it is cast. At Texas State University I used sensors embedded in mortar to follow moisture, and tested superabsorbent polymer (SAP) as a way to slow it.</p><p>At the University of Louisville I’m now working on biochar-modified cementitious composites and their applications.</p></section>
 <section class="sec tint"><h2>Featured Publications</h2><div class="cards two">{feature('moisture')}{feature('strength')}</div><p class="mid"><a class="go" href="publications.html">All publications</a></p></section>
 <section class="sec narrow"><h2>News</h2><ul class="news">{"".join(f"<li><p class='when'>{d}</p><p>{t}</p></li>" for d, t in NEWS)}</ul></section>
-<section class="sec tint"><h2>Research Tools</h2>{tool_cards()}<p class="mid"><a class="go" href="projects.html">All projects</a></p></section>""")
+<section class="sec tint"><h2>Research Tools</h2>{tool_cards()}<p class="mid"><a class="go" href="projects.html">All projects</a></p></section>
+<section class="sec"><h2>Outside Work</h2><p class="lead">In my free time I read about emerging technologies, economics and geopolitics. I also like to travel, from Boga Lake in Bangladesh to the canyons and mountains of West Texas.</p><div class="trips">{trips}</div></section>""")
 
 # ---------- Publications ----------
 kinds = [("Journal", "Journal Articles"), ("Report", "Technical Reports"), ("Presentation", "Conference Presentations")]
@@ -251,12 +251,6 @@ page("projects.html", "Projects", "Lab tools, language model apps and machine le
 <section class="sec"><h2>Research Tools</h2>{tool_cards()}</section>
 <section class="sec tint"><h2>Language Model Apps</h2><div class="cards three">{apps}</div></section>
 <section class="sec"><h2>Kaggle Projects</h2><div class="cards two">{ranks}</div></section>""")
-
-# ---------- Experience ----------
-trips = "".join(f'<figure><img src="assets/{f}" alt="{a}" width="1000" height="{h}" loading="lazy"><figcaption>{c}</figcaption></figure>' for f, a, h, c in TRIPS)
-page("experience.html", "Experience", "Experience, education and skills of Borhan Uddin Rabbani.", f"""<section class="title"><h1>Experience</h1><p>From construction planning to cement-based materials research.</p></section>
-<section class="sec narrow"><h2 class="left">Work</h2>{timeline(jobs())}<h2 class="left">Education</h2>{timeline(degrees())}<h2 class="left">Awards</h2>{timeline(AWARDS)}<h2 class="left">Skills</h2><div class="skills">{skills}</div></section>
-<section class="sec tint"><h2>Outside Work</h2><p class="lead">In my free time I read about emerging technologies, economics and geopolitics. I also like to travel, from Boga Lake in Bangladesh to the canyons and mountains of West Texas.</p><div class="trips">{trips}</div></section>""")
 
 # ---------- CV ----------
 def rows(items):
