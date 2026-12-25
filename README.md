@@ -15,4 +15,6 @@ That rewrites the `.html` pages. It needs only Python, no packages. Commit and p
 
 ## Visitor numbers
 
-The section at the end of the Bio page reads `visitors.json` (monthly and country totals from Google Analytics). `visitors.js` draws the map and the graph; `assets/world.json` holds the country outlines, made from Natural Earth public domain data. In `build.py`, `ANALYTICS` is the Google Analytics ID and `LIVE_STATS` is the web address of fresh numbers in the same format. While `LIVE_STATS` is empty, the page shows `visitors.json` only.
+The section at the end of the Bio page shows `visitors.json`: monthly and country totals from Google Analytics. Every day the GitHub job in `.github/workflows/visitors.yml` runs `update_visitors.py`, which reads fresh totals and saves the file. It signs in to Google with GitHub's own identity, so there is no key to store. To run it by hand, open Actions, "Update visitor numbers", "Run workflow".
+
+`visitors.js` draws the map and the graph. `assets/world.json` holds the country outlines, made from Natural Earth public domain data. `ANALYTICS` in `build.py` is the Google Analytics ID that counts visits.

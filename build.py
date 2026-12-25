@@ -137,7 +137,6 @@ I = dict(
 
 # ---------- Building blocks ----------
 ANALYTICS = "G-52NPL0F02X"  # Google Analytics ID, the same one the earlier Google Site used
-LIVE_STATS = ""  # web address that returns fresh numbers in the format of visitors.json; empty = show visitors.json only
 NAV = [("index.html", "Bio"), ("index.html#research", "Research"), ("publications.html", "Publications"), ("projects.html", "Projects"), ("cv.html", "CV")]
 
 def page(file, title, desc, body, here=None, script=True):
@@ -233,17 +232,21 @@ def tool_cards():
     return '<div class="cards three">' + "".join(f'<article class="card"><div><h3><a href="{GITHUB}/{r}">{t}</a></h3><p>{d}</p><p class="acts"><a href="{GITHUB}/{r}">{I["code"]}Code</a></p></div></article>' for t, r, d in TOOLS) + "</div>"
 
 def visitors():
-    """Visitor numbers at the end of the Bio page. The page works from visitors.json; visitors.js draws the map and the graph."""
-    d = json.loads((ROOT / "visitors.json").read_text())
-    day = datetime.date.fromisoformat(d["updated"])
+    """Visitor numbers at the end of the Bio page, as saved in visitors.json. visitors.js draws the map and the graph and runs the switches."""
+    d = json.loads((ROOT / "visitors.json").read_text()); t = d["total"]
     month = lambda m: datetime.date.fromisoformat(m + "-01").strftime("%B %Y")
-    places = "".join(f"<li><span>{n}</span><b>{c:,}</b></li>" for _, n, c in d["countries"][:8]) + (f'<li class="none"><span>Not known</span><b>{d["unknown"]:,}</b></li>' if d["unknown"] else "")
-    table = "".join(f"<tr><th scope='row'>{month(m)}</th><td>{u}</td><td>{v}</td></tr>" for m, u, v in d["months"])
-    return f"""<section class="sec tint visits" id="visitors" data-live="{LIVE_STATS}"><h2>Visitors</h2>
-<dl class="stats"><div><dt>Visitors since {month(d["months"][0][0])}</dt><dd data-n="visitors">{d["visitors"]:,}</dd></div><div><dt>Page views</dt><dd data-n="views">{d["views"]:,}</dd></div><div><dt>Countries</dt><dd data-n="countries">{len(d["countries"])}</dd></div></dl>
-<div class="panel where"><div><h3>Where they are</h3><div class="map" role="img" aria-label="World map of visitors by country. The list beside it has the numbers."></div></div><ul class="places">{places}</ul></div>
-<div class="panel"><div class="bar"><h3>Month by month</h3><div class="pick" role="group" aria-label="Show"><button type="button" aria-pressed="true" data-k="1">Visitors</button><button type="button" aria-pressed="false" data-k="2">Page views</button></div></div><div class="graph" role="img" aria-label="Column graph by month. The table below it has the numbers."></div><details><summary>Show as a table</summary><table><thead><tr><th scope="col">Month</th><th scope="col">Visitors</th><th scope="col">Page views</th></tr></thead><tbody>{table}</tbody></table></details></div>
-<p class="small">Counted by Google Analytics on this site and my earlier one. Some visits may be automated. <span data-n="updated">Updated {day:%B} {day.day}, {day.year}.</span></p></section>
+    row = lambda name, n, note="": f"<li><span>{name}{f'<small>{note}</small>' if note else ''}</span><b>{n:,}</b></li>"
+    countries = "".join(row(n, c) for _, n, c in t["countries"])
+    cities = "".join(row(c[0], c[3], "" if c[1].removesuffix(" Division") == c[0] else c[1].removesuffix(" Division")) for c in t["cities"])
+    table = "".join(f"<tr><th scope='row'>{month(m)}</th><td>{u}</td><td>{v}</td></tr>" for m, u, v in t["graph"])
+    stats = "".join(f'<div><dt{when}>{label}</dt><dd data-n="{k}">{n:,}</dd></div>' for k, label, n, when in [
+        ("visitors", "Visitors since " + month(d["since"]), t["visitors"], ' data-n="when"'), ("views", "Page views", t["views"], ""),
+        ("countries", "Countries", len(t["countries"]), ""), ("cities", "Cities", len(t["cities"]), "")])
+    return f"""<section class="sec tint visits" id="visitors"><div class="bar"><h2>Visitors</h2><div class="pick span" role="group" aria-label="Time"><button type="button" aria-pressed="false" data-span="month">Last month</button><button type="button" aria-pressed="false" data-span="year">Last year</button><button type="button" aria-pressed="true" data-span="total">Total</button></div></div>
+<dl class="stats">{stats}</dl>
+<div class="panel where"><div class="map" role="group" aria-label="World map of visitors by city. The lists have the same numbers."><div class="zoom"><button type="button" data-zoom="in" aria-label="Zoom in">+</button><button type="button" data-zoom="out" aria-label="Zoom out" disabled>−</button><button type="button" data-zoom="all" disabled>World</button></div></div><div class="places"><h3>Countries</h3><ul class="countries">{countries}</ul><h3>Cities</h3><ul class="cities" tabindex="-1">{cities}</ul></div></div>
+<div class="panel"><div class="bar"><h3>Month by month</h3><div class="pick show" role="group" aria-label="Show"><button type="button" aria-pressed="true" data-k="1">Visitors</button><button type="button" aria-pressed="false" data-k="2">Page views</button></div></div><div class="graph" role="img" aria-label="Column graph. The table below it has the numbers."></div><details><summary>Show as a table</summary><table><thead><tr><th scope="col">Month</th><th scope="col">Visitors</th><th scope="col">Page views</th></tr></thead><tbody>{table}</tbody></table></details></div>
+<p class="credit">From Google Analytics</p></section>
 <script src="visitors.js?v={VERSION}" defer></script>"""
 
 edu = "".join(f'<li class="card"><span>{I["cap"]}</span><div><h3>{t}</h3><p class="small">{w}</p><p>{o}</p></div></li>' for w, t, o in degrees())

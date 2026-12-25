@@ -1,0 +1,27 @@
+name: Update visitor numbers
+on:
+  schedule:
+    - cron: "17 11 * * *" # every day, 11:17 UTC
+  workflow_dispatch:
+permissions:
+  contents: write # save the new numbers
+  id-token: write # sign in to Google without a key
+  pages: write # publish the new numbers
+concurrency: visitors
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 update_visitors.py
+      - name: Save and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet; then echo "Nothing new"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Update visitor numbers"
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" # a push from a workflow doesn't start a Pages build by itself
